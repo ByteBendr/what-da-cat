@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="manifest" href="site.webmanifest">
+<title>WhatDaCat 🐾</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --cream: #fdf6ee;
+    --blush: #f7d6d0;
+    --rose: #e8a5a0;
+    --rose-deep: #d4706a;
+    --lavender: #e2d5f0;
+    --lavender-mid: #c4aee0;
+    --mint: #d0ede6;
+    --mint-mid: #9fd3c7;
+    --butter: #fdf0c2;
+    --caramel: #e8c97a;
+    --text-dark: #4a3040;
+    --text-mid: #7a5a6a;
+    --text-light: #b08898;
+    --shadow-soft: 0 8px 32px rgba(180,120,140,0.13);
+    --shadow-card: 0 4px 24px rgba(180,120,140,0.18);
+    --radius-lg: 28px;
+    --radius-md: 18px;
+    --radius-sm: 12px;
+    --radius-pill: 999px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: -120px; left: -120px;
+    width: 420px; height: 420px;
+    background: radial-gradient(circle, rgba(226,213,240,0.55) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -100px; right: -100px;
+    width: 380px; height: 380px;
+    background: radial-gradient(circle, rgba(247,214,208,0.55) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page-wrap {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 16px 80px;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    width: 100%;
+    max-width: 640px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 0 20px;
+    gap: 14px;
+    flex-direction: column;
+  }
+
+  .logo-badge {
+    background: linear-gradient(135deg, var(--blush), var(--lavender));
+    border-radius: var(--radius-pill);
+    padding: 10px 28px 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--shadow-soft);
+    border: 2px solid rgba(255,255,255,0.7);
+  }
+
+  .logo-icon {
+    width: 44px; height: 44px;
+    background: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 2px 8px rgba(180,120,140,0.18);
+  }
+
+  .logo-text {
+    font-family: 'Baloo 2', cursive;
+    font-size: 28px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--rose-deep), var(--lavender-mid));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.3px;
+  }
+
+  .tagline {
+    font-size: 14px;
+    color: var(--text-light);
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  /* ─── MAIN CARD ─── */
+  .main-card {
+    width: 100%;
+    max-width: 520px;
+    background: white;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    border: 2px solid rgba(247,214,208,0.6);
+    overflow: hidden;
+    margin-top: 8px;
+  }
+
+  .cat-stage {
+    padding: 24px 24px 0;
+    position: relative;
+  }
+
+  /* Cat photo frame */
+  .cat-frame {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: var(--cream);
+    border-radius: var(--radius-md);
+    border: 3px solid var(--blush);
+    overflow: hidden;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .cat-frame img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    border-radius: calc(var(--radius-md) - 3px);
+    display: block;
+    transition: opacity 0.35s ease;
+  }
+
+  .cat-frame .placeholder {
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    color: var(--text-light);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .cat-frame .placeholder i { font-size: 48px; opacity: 0.4; }
+
+  /* Loading overlay */
+  .loading-overlay {
+    position: absolute; inset: 0;
+    background: rgba(253,246,238,0.82);
+    display: flex; align-items: center; justify-content: center;
+    border-radius: calc(var(--radius-md) - 3px);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .loading-overlay.active { opacity: 1; pointer-events: all; }
+
+  .paw-spinner {
+    font-size: 36px;
+    animation: spinPaw 0.8s linear infinite;
+  }
+  @keyframes spinPaw {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Paw corner decorations */
+  .paw-deco {
+    position: absolute;
+    font-size: 18px;
+    opacity: 0.22;
+    line-height: 1;
+  }
+  .paw-deco.tl { top: 30px; left: 30px; transform: rotate(-30deg); }
+  .paw-deco.tr { top: 30px; right: 30px; transform: rotate(30deg); }
+  .paw-deco.bl { bottom: 12px; left: 30px; transform: rotate(-10deg); }
+  .paw-deco.br { bottom: 12px; right: 30px; transform: rotate(20deg); }
+
+  /* Action bar */
+  .action-bar {
+    display: flex;
+    gap: 12px;
+    padding: 20px 24px 24px;
+  }
+
+  .btn {
+    flex: 1;
+    height: 52px;
+    border: none;
+    border-radius: var(--radius-pill);
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    gap: 8px;
+    transition: transform 0.18s, box-shadow 0.18s, filter 0.18s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(255,255,255,0);
+    transition: background 0.15s;
+    border-radius: inherit;
+  }
+
+  .btn:hover { transform: translateY(-2px); }
+  .btn:hover::after { background: rgba(255,255,255,0.15); }
+  .btn:active { transform: translateY(0) scale(0.97); }
+  .btn i { font-size: 16px; }
+
+  .btn-gimme {
+    background: linear-gradient(135deg, #f9a8d4, #e879a0);
+    color: white;
+    box-shadow: 0 4px 16px rgba(232,121,160,0.38);
+  }
+  .btn-gimme:hover { box-shadow: 0 6px 22px rgba(232,121,160,0.5); }
+
+  .btn-keep {
+    background: linear-gradient(135deg, var(--lavender), var(--lavender-mid));
+    color: var(--text-dark);
+    box-shadow: 0 4px 16px rgba(196,174,224,0.38);
+  }
+  .btn-keep:hover { box-shadow: 0 6px 22px rgba(196,174,224,0.5); }
+
+  .keep-form-wrap {
+    border-top: 2px dashed var(--blush);
+    padding: 20px 24px 24px;
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+    animation: slideIn 0.28s ease;
+  }
+  .keep-form-wrap.visible { display: flex; }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .form-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-dark);
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .form-row { display: flex; gap: 12px; }
+
+  .field {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-mid);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  input[type=text] {
+    height: 44px;
+    border: 2px solid var(--blush);
+    border-radius: var(--radius-sm);
+    padding: 0 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.18s, box-shadow 0.18s;
+  }
+  input[type=text]:focus {
+    border-color: var(--lavender-mid);
+    box-shadow: 0 0 0 3px rgba(196,174,224,0.22);
+  }
+
+  .form-btns {
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn-preview {
+    flex: 2;
+    background: linear-gradient(135deg, var(--mint), var(--mint-mid));
+    color: var(--text-dark);
+    box-shadow: 0 4px 14px rgba(159,211,199,0.35);
+  }
+
+  .btn-cancel {
+    flex: 1;
+    background: var(--cream);
+    color: var(--text-mid);
+    border: 2px solid var(--blush);
+    box-shadow: none;
+  }
+
+  .catbox-section {
+    width: 100%;
+    max-width: 520px;
+    margin-top: 20px;
+  }
+
+  .catbox-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    background: white;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--blush);
+    padding: 14px 20px;
+    box-shadow: var(--shadow-soft);
+    transition: border-color 0.18s;
+    user-select: none;
+  }
+  .catbox-header:hover { border-color: var(--lavender-mid); }
+
+  .catbox-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-dark);
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .catbox-count {
+    background: linear-gradient(135deg, var(--blush), var(--lavender));
+    color: var(--text-dark);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 2px 10px;
+    border-radius: var(--radius-pill);
+    margin-left: 4px;
+  }
+
+  .catbox-toggle {
+    margin-left: auto;
+    color: var(--text-light);
+    font-size: 14px;
+    transition: transform 0.25s;
+  }
+  .catbox-header.open .catbox-toggle { transform: rotate(180deg); }
+
+  .catbox-grid-wrap {
+    display: none;
+    background: white;
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    border: 2px solid var(--blush);
+    border-top: none;
+    padding: 16px;
+  }
+  .catbox-grid-wrap.open { display: block; }
+
+  .catbox-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 12px;
+  }
+
+  .catbox-empty {
+    text-align: center;
+    padding: 28px;
+    color: var(--text-light);
+    font-size: 13px;
+    font-weight: 600;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  .catbox-empty i { font-size: 36px; opacity: 0.35; }
+
+  .catbox-item {
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 2px solid var(--blush);
+    background: var(--cream);
+    cursor: pointer;
+    transition: transform 0.18s, box-shadow 0.18s;
+    position: relative;
+  }
+  .catbox-item:hover { transform: translateY(-3px); box-shadow: var(--shadow-card); }
+
+  .catbox-item img {
+    width: 100%; aspect-ratio: 4/3;
+    object-fit: cover; display: block;
+  }
+
+  .catbox-item-info {
+    padding: 7px 9px 8px;
+  }
+  .catbox-item-name {
+    font-size: 11px; font-weight: 800; color: var(--text-dark);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .catbox-item-owner {
+    font-size: 10px; color: var(--text-light); font-weight: 600;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  .catbox-item-actions {
+    position: absolute; top: 5px; right: 5px;
+    display: flex; gap: 4px;
+    opacity: 0; transition: opacity 0.18s;
+  }
+  .catbox-item:hover .catbox-item-actions { opacity: 1; }
+
+  .item-btn {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    font-size: 11px;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.15s;
+  }
+  .item-btn:hover { transform: scale(1.15); }
+
+  .item-btn-dl { background: white; color: var(--mint-mid); }
+  .item-btn-del { background: white; color: var(--rose); }
+
+  /* ─── MODALS ─── */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(74,48,64,0.35);
+    backdrop-filter: blur(6px);
+    z-index: 100;
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.25s;
+  }
+  .modal-overlay.active { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: white;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 20px 60px rgba(74,48,64,0.22);
+    border: 2px solid rgba(247,214,208,0.7);
+    padding: 28px;
+    width: 100%;
+    max-width: 420px;
+    transform: scale(0.94) translateY(12px);
+    transition: transform 0.28s cubic-bezier(.34,1.56,.64,1), opacity 0.22s;
+    opacity: 0;
+  }
+  .modal-overlay.active .modal { transform: scale(1) translateY(0); opacity: 1; }
+
+  .modal-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 18px;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  /* Preview modal specifics */
+  #preview-canvas-wrap {
+    display: flex; justify-content: center;
+    margin-bottom: 18px;
+  }
+
+  #preview-canvas {
+    border-radius: 4px;
+    max-width: 100%;
+    height: auto;
+    box-shadow: var(--shadow-card);
+    display: block;
+  }
+
+  .modal-btns {
+    display: flex; gap: 10px;
+  }
+
+  .btn-dl {
+    flex: 2;
+    background: linear-gradient(135deg, #fde68a, #f59e0b);
+    color: #7c4a00;
+    box-shadow: 0 4px 14px rgba(245,158,11,0.3);
+  }
+
+  .btn-save-later {
+    flex: 2;
+    background: linear-gradient(135deg, var(--lavender), var(--lavender-mid));
+    color: var(--text-dark);
+    box-shadow: 0 4px 14px rgba(196,174,224,0.3);
+  }
+
+  .btn-modal-cancel {
+    flex: 1;
+    background: var(--cream);
+    color: var(--text-mid);
+    border: 2px solid var(--blush);
+    box-shadow: none;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 24px; left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--text-dark);
+    color: white;
+    padding: 12px 22px;
+    border-radius: var(--radius-pill);
+    font-size: 14px;
+    font-weight: 700;
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s;
+    display: flex; align-items: center; gap: 8px;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-8deg); }
+    75% { transform: rotate(8deg); }
+  }
+  .logo-icon:hover { animation: wiggle 0.5s ease; }
+
+  .float-paw {
+    position: fixed;
+    font-size: 22px;
+    opacity: 0.07;
+    pointer-events: none;
+    z-index: 0;
+    animation: floatUp 12s ease-in-out infinite;
+  }
+  @keyframes floatUp {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-18px) rotate(12deg); }
+  }
+</style>
+</head>
+<body>
+
+<span class="float-paw" style="left:5%; top:30%; animation-delay:0s;">🐾</span>
+<span class="float-paw" style="left:90%; top:18%; animation-delay:2s; font-size:16px;">🐾</span>
+<span class="float-paw" style="left:12%; top:68%; animation-delay:4s; font-size:16px;">🐾</span>
+<span class="float-paw" style="left:82%; top:72%; animation-delay:6s;">🐾</span>
+<span class="float-paw" style="left:50%; top:8%; animation-delay:8s; font-size:14px;">🐾</span>
+
+<div class="page-wrap">
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-badge">
+      <div class="logo-icon">🐱</div>
+      <span class="logo-text">WhatDaCat</span>
+    </div>
+    <p class="tagline"><i class="fa-solid fa-paw" style="color:var(--rose);"></i> discover your purrfect companion</p>
+  </header>
+
+  <!-- MAIN CARD -->
+  <div class="main-card">
+    <div class="cat-stage">
+      <span class="paw-deco tl">🐾</span>
+      <span class="paw-deco tr">🐾</span>
+      <span class="paw-deco bl">🐾</span>
+      <span class="paw-deco br">🐾</span>
+
+      <div class="cat-frame" id="cat-frame">
+        <div class="placeholder" id="placeholder">
+          <i class="fa-solid fa-cat"></i>
+          <span>Hit "Gimme a kitty!" to start!</span>
+        </div>
+        <img id="cat-img" src="" alt="Cat photo" style="display:none;" />
+        <div class="loading-overlay" id="loading">
+          <span class="paw-spinner">🐾</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="action-bar">
+      <button class="btn btn-gimme" id="btn-gimme" onclick="fetchCat()">
+        <i class="fa-solid fa-shuffle"></i> Gimme a kitty!
+      </button>
+      <button class="btn btn-keep" id="btn-keep" onclick="toggleKeepForm()">
+        <i class="fa-solid fa-heart"></i> Keep kitty!
+      </button>
+    </div>
+
+    <!-- Keep form -->
+    <div class="keep-form-wrap" id="keep-form">
+      <p class="form-title"><i class="fa-solid fa-wand-magic-sparkles" style="color:var(--lavender-mid);"></i> Name your kitty!</p>
+      <div class="form-row">
+        <div class="field">
+          <label><i class="fa-solid fa-user" style="font-size:10px;"></i> Your name</label>
+          <input type="text" id="input-username" placeholder="e.g. Luna" maxlength="24" />
+        </div>
+        <div class="field">
+          <label><i class="fa-solid fa-cat" style="font-size:10px;"></i> Cat's name</label>
+          <input type="text" id="input-catname" placeholder="e.g. Mochi" maxlength="24" />
+        </div>
+      </div>
+      <div class="form-btns">
+        <button class="btn btn-preview" onclick="openPreview()">
+          <i class="fa-solid fa-eye"></i> Preview card
+        </button>
+        <button class="btn btn-cancel" onclick="toggleKeepForm(true)">
+          <i class="fa-solid fa-xmark"></i> Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATBOX -->
+  <div class="catbox-section">
+    <div class="catbox-header" id="catbox-header" onclick="toggleCatbox()">
+      <span class="catbox-title">
+        <i class="fa-solid fa-box-open" style="color:var(--caramel);"></i>
+        My CatBox
+        <span class="catbox-count" id="catbox-count">0</span>
+      </span>
+      <span class="catbox-toggle" id="catbox-toggle">
+        <i class="fa-solid fa-chevron-down"></i>
+      </span>
+    </div>
+    <div class="catbox-grid-wrap" id="catbox-grid-wrap">
+      <div class="catbox-grid" id="catbox-grid">
+        <div class="catbox-empty" id="catbox-empty">
+          <i class="fa-regular fa-folder-open"></i>
+          <span>Your saved kitties will appear here!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- PREVIEW MODAL -->
+<div class="modal-overlay" id="preview-modal">
+  <div class="modal">
+    <p class="modal-title">
+      <i class="fa-solid fa-camera" style="color:var(--rose);"></i> Your kitty card!
+    </p>
+    <div id="preview-canvas-wrap">
+      <canvas id="preview-canvas" width="580" height="500"></canvas>
+    </div>
+    <div class="modal-btns">
+      <button class="btn btn-dl" onclick="downloadCard()">
+       Download
+      </button>
+      <button class="btn btn-save-later" onclick="saveToBox()">
+       Save to CatBox
+      </button>
+      <button class="btn btn-modal-cancel" onclick="closeModal('preview-modal')">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<canvas id="hidden-canvas" width="580" height="500" style="display:none;"></canvas>
+
+<script>
+  /* ─── STATE ─── */
+  let currentCatUrl = '';
+  let currentCatBlobUrl = '';
+  let currentUsername = '';
+  let currentCatname = '';
+
+  const CARD_PALETTES = [
+    { bg: '#fdebd0', border: '#c8956a' },   // peach
+    { bg: '#fce4ec', border: '#c07080' },   // blush
+    { bg: '#fff8e1', border: '#c4a04a' },   // butter
+    { bg: '#fdf3e7', border: '#c49060' },   // warm cream
+    { bg: '#fce8d8', border: '#c07855' },   // apricot
+    { bg: '#f9ecd2', border: '#b8904a' },   // honey
+  ];
+
+  function randomPalette() {
+    return CARD_PALETTES[Math.floor(Math.random() * CARD_PALETTES.length)];
+  }
+
+  let currentPalette = randomPalette();
+
+  async function loadImageAsBlob(url) {
+    try {
+      const res = await fetch(url, { mode: 'cors' });
+      if (res.ok) {
+        const blob = await res.blob();
+        return URL.createObjectURL(blob);
+      }
+    } catch {}
+
+    const proxies = [
+      u => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,
+      u => `https://cors.eu.org/${u}`,
+      u => `https://thingproxy.freeboard.io/fetch/${u}`,
+    ];
+
+    for (const makeProxyUrl of proxies) {
+      try {
+        const res = await fetch(makeProxyUrl(url));
+        if (res.ok) {
+          const blob = await res.blob();
+          return URL.createObjectURL(blob);
+        }
+      } catch {}
+    }
+
+    return url;
+  }
+
+  /* ─── CAT API ─── */
+  async function fetchCat() {
+    const btn = document.getElementById('btn-gimme');
+    const loading = document.getElementById('loading');
+    const placeholder = document.getElementById('placeholder');
+    const img = document.getElementById('cat-img');
+
+    btn.disabled = true;
+    loading.classList.add('active');
+
+    try {
+      const res = await fetch('https://api.thecatapi.com/v1/images/search?size=full');
+      const data = await res.json();
+      const url = data[0].url;
+      currentCatUrl = url;
+      currentPalette = randomPalette();
+
+      if (currentCatBlobUrl && currentCatBlobUrl.startsWith('blob:')) {
+        URL.revokeObjectURL(currentCatBlobUrl);
+      }
+
+      const blobUrl = await loadImageAsBlob(url);
+      currentCatBlobUrl = blobUrl;
+
+      placeholder.style.display = 'none';
+      img.src = url;
+      img.style.display = 'block';
+      img.style.opacity = '0';
+      loading.classList.remove('active');
+      requestAnimationFrame(() => {
+        img.style.transition = 'opacity 0.4s';
+        img.style.opacity = '1';
+      });
+      btn.disabled = false;
+    } catch (e) {
+      loading.classList.remove('active');
+      btn.disabled = false;
+      showToast('😿 Couldn\'t fetch a kitty. Try again!', '#e8a5a0');
+    }
+  }
+
+  /* ─── KEEP FORM ─── */
+  function toggleKeepForm(forceClose = false) {
+    const form = document.getElementById('keep-form');
+    if (forceClose) {
+      form.classList.remove('visible');
+      return;
+    }
+    if (!currentCatUrl) {
+      showToast('😸 Fetch a kitty first!', 'var(--lavender-mid)');
+      return;
+    }
+    form.classList.toggle('visible');
+  }
+
+  function drawCard(canvas, blobUrl, username, catname, palette, callback) {
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width;   // 580
+    const H = canvas.height;  // 500
+
+    ctx.clearRect(0, 0, W, H);
+
+    ctx.fillStyle = palette.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    const ob = 14;
+    ctx.strokeStyle = palette.border;
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(ob, ob, W - ob*2, H - ob*2);
+
+    const photoX = 48;
+    const photoY = 42;
+    const photoW = W - photoX * 2;
+    const photoH = H - photoY - 110;
+
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(photoX - 6, photoY - 6, photoW + 12, photoH + 12);
+
+    ctx.strokeStyle = palette.border;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(photoX - 6, photoY - 6, photoW + 12, photoH + 12);
+
+    const catImg = new Image();
+    catImg.onload = () => {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(photoX, photoY, photoW, photoH);
+      ctx.clip();
+
+      const iw = catImg.naturalWidth || catImg.width;
+      const ih = catImg.naturalHeight || catImg.height;
+      const scale = Math.max(photoW / iw, photoH / ih);
+      const sw = iw * scale, sh = ih * scale;
+      const ox = photoX + (photoW - sw) / 2;
+      const oy = photoY + (photoH - sh) / 2;
+      ctx.drawImage(catImg, ox, oy, sw, sh);
+      ctx.restore();
+
+      const capY = photoY + photoH + 24;
+
+      ctx.font = '20px serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('🐾', W/2 - 130, capY + 8);
+      ctx.fillText('🐾', W/2 + 130, capY + 8);
+
+      ctx.fillStyle = palette.border;
+      ctx.font = `italic 700 22px Georgia, serif`;
+      ctx.textAlign = 'center';
+      ctx.fillText(`${username}'s kitty,`, W/2, capY + 4);
+      ctx.font = `bold 26px Georgia, serif`;
+      ctx.fillStyle = '#3a2030';
+      ctx.fillText(catname, W/2, capY + 34);
+
+      ctx.strokeStyle = palette.border;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(W/2 - 80, capY + 46);
+      ctx.lineTo(W/2 + 80, capY + 46);
+      ctx.stroke();
+
+      if (callback) callback();
+    };
+    catImg.onerror = () => {
+      ctx.fillStyle = palette.border;
+      ctx.font = '16px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Could not load image 😿', W/2, H/2);
+      if (callback) callback();
+    };
+    catImg.src = blobUrl;
+  }
+
+  /* ─── PREVIEW ─── */
+  function openPreview() {
+    const username = document.getElementById('input-username').value.trim() || 'You';
+    const catname = document.getElementById('input-catname').value.trim() || 'Unnamed';
+    currentUsername = username;
+    currentCatname = catname;
+
+    if (!currentCatBlobUrl) { showToast('😸 Fetch a kitty first!'); return; }
+
+    const canvas = document.getElementById('preview-canvas');
+    drawCard(canvas, currentCatBlobUrl, username, catname, currentPalette, () => {
+      document.getElementById('preview-modal').classList.add('active');
+    });
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('active');
+  }
+
+  /* ─── DOWNLOAD ─── */
+  function downloadCard() {
+    const canvas = document.getElementById('preview-canvas');
+    try {
+      const link = document.createElement('a');
+      link.download = `${currentCatname || 'kitty'}'s Ownership Certificate.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('🐾 Downloaded!', 'var(--mint-mid)');
+    } catch(e) {
+      showToast('😿 Download failed — try again', '#e8a5a0');
+    }
+  }
+
+  /* ─── CATBOX (localStorage) ─── */
+  function getCatbox() {
+    try { return JSON.parse(localStorage.getItem('whatdacat_box') || '[]'); }
+    catch { return []; }
+  }
+  function saveCatbox(arr) {
+    localStorage.setItem('whatdacat_box', JSON.stringify(arr));
+  }
+
+  function saveToBox() {
+    if (!currentCatBlobUrl) return;
+    const canvas = document.getElementById('hidden-canvas');
+    drawCard(canvas, currentCatBlobUrl, currentUsername || 'You', currentCatname || 'Unnamed', currentPalette, () => {
+      try {
+        const dataUrl = canvas.toDataURL('image/png');
+        const box = getCatbox();
+        box.unshift({
+          id: Date.now(),
+          catUrl: currentCatUrl,
+          dataUrl,
+          username: currentUsername || 'You',
+          catname: currentCatname || 'Unnamed',
+          palette: currentPalette,
+          saved: new Date().toLocaleDateString()
+        });
+        if (box.length > 30) box.pop();
+        saveCatbox(box);
+        renderCatbox();
+        closeModal('preview-modal');
+        showToast('💝 Saved to your CatBox!', 'var(--lavender-mid)');
+        const wrap = document.getElementById('catbox-grid-wrap');
+        if (!wrap.classList.contains('open')) toggleCatbox();
+      } catch(e) {
+        showToast('😿 Could not save — CORS issue', '#e8a5a0');
+      }
+    });
+  }
+
+  function removeFromBox(id) {
+    const box = getCatbox().filter(i => i.id !== id);
+    saveCatbox(box);
+    renderCatbox();
+    showToast('🗑️ Removed from CatBox');
+  }
+
+  function downloadFromBox(item) {
+    const link = document.createElement('a');
+    link.download = `${item.catname || 'kitty'}_card.png`;
+    link.href = item.dataUrl;
+    link.click();
+    showToast('🐾 Downloaded!', 'var(--mint-mid)');
+  }
+
+  function renderCatbox() {
+    const box = getCatbox();
+    const grid = document.getElementById('catbox-grid');
+    const empty = document.getElementById('catbox-empty');
+    const count = document.getElementById('catbox-count');
+
+    count.textContent = box.length;
+
+    [...grid.querySelectorAll('.catbox-item')].forEach(el => el.remove());
+
+    if (box.length === 0) {
+      empty.style.display = 'flex';
+      return;
+    }
+    empty.style.display = 'none';
+
+    box.forEach(item => {
+      const el = document.createElement('div');
+      el.className = 'catbox-item';
+      el.innerHTML = `
+        <img src="${item.dataUrl}" alt="${item.catname}" loading="lazy" />
+        <div class="catbox-item-info">
+          <div class="catbox-item-name">🐱 ${item.catname}</div>
+          <div class="catbox-item-owner">@${item.username}</div>
+        </div>
+        <div class="catbox-item-actions">
+          <button class="item-btn item-btn-dl" title="Download" onclick="event.stopPropagation(); downloadFromBox(getCatboxItem(${item.id}))">
+            <i class="fa-solid fa-download"></i>
+          </button>
+          <button class="item-btn item-btn-del" title="Remove" onclick="event.stopPropagation(); removeFromBox(${item.id})">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      `;
+      grid.appendChild(el);
+    });
+  }
+
+  function getCatboxItem(id) {
+    return getCatbox().find(i => i.id === id);
+  }
+
+  /* ─── CATBOX TOGGLE ─── */
+  function toggleCatbox() {
+    const wrap = document.getElementById('catbox-grid-wrap');
+    const header = document.getElementById('catbox-header');
+    wrap.classList.toggle('open');
+    header.classList.toggle('open');
+  }
+
+  /* ─── TOAST ─── */
+  function showToast(msg, color) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.background = color || 'var(--text-dark)';
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  /* ─── CLOSE MODAL ON OVERLAY CLICK ─── */
+  document.getElementById('preview-modal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal('preview-modal');
+  });
+
+  /* ─── INIT ─── */
+  renderCatbox();
+  // Auto-fetch on load
+  fetchCat();
+</script>
+</body>
+</html>
